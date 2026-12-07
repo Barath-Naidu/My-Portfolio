@@ -3,6 +3,7 @@
   height: auto;
   padding: 110px 0 60px;
   box-sizing: border-box;
+  scroll-margin-top: 80px;
 }
 
 .work-section h2 {

@@ -47,13 +47,13 @@
   z-index: 99;
   display: flex;
   gap: 5px;
-  bottom: 40px;
-  right: 0;
+  bottom: 24px;
+  right: 2px;
   width: auto;
   text-wrap: nowrap;
-  letter-spacing: 4px;
-  font-size: 15px;
-  line-height: 15px;
+  letter-spacing: 3px;
+  font-size: 12px;
+  line-height: 12px;
   font-weight: 600;
   color: #5e5e5e;
   cursor: pointer;
@@ -91,6 +91,9 @@ div.resume-button span {
 }
 @media only screen and (min-width: 768px) {
   .resume-button {
+    bottom: 40px;
+    right: 0;
+    letter-spacing: 4px;
     transform: none;
     font-size: 20px;
     line-height: 20px;
