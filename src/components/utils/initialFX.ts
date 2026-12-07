@@ -1,6 +1,8 @@
-import { SplitText } from "gsap-trial/SplitText";
+import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import { smoother } from "../Navbar";
+
+gsap.registerPlugin(SplitText);
 
 export function initialFX() {
   document.body.style.overflowY = "auto";
@@ -76,10 +78,16 @@ export function initialFX() {
   const landingText4 = new SplitText(".landing-h2-1", TextProps);
   const landingText5 = new SplitText(".landing-h2-2", TextProps);
 
-  gsap.set([landingText3.chars, landingText5.chars], { opacity: 0, y: 80 });
+  if (landingText3.chars?.length && landingText5.chars?.length) {
+    gsap.set([landingText3.chars, landingText5.chars], { opacity: 0, y: 80 });
+  }
 
-  LoopText(landingText2, landingText3);
-  LoopText(landingText4, landingText5);
+  if (landingText2.chars?.length && landingText3.chars?.length) {
+    LoopText(landingText2, landingText3);
+  }
+  if (landingText4.chars?.length && landingText5.chars?.length) {
+    LoopText(landingText4, landingText5);
+  }
 }
 
 function LoopText(Text1: SplitText, Text2: SplitText) {

@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
-import { SplitText } from "gsap-trial/SplitText";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { SplitText } from "gsap/SplitText";
 
 interface ParaElement extends HTMLElement {
   anim?: gsap.core.Animation;
@@ -23,13 +23,23 @@ export default function setSplitText() {
     para.classList.add("visible");
     if (para.anim) {
       para.anim.progress(1).kill();
-      para.split?.revert();
+      para.anim = undefined;
+    }
+    if (para.split) {
+      try {
+        para.split.revert();
+      } catch {
+        // Ignore stale SplitText instance
+      }
+      para.split = undefined;
     }
 
     para.split = new SplitText(para, {
       type: "lines,words",
       linesClass: "split-line",
     });
+
+    if (!para.split.words?.length) return;
 
     para.anim = gsap.fromTo(
       para.split.words,
@@ -51,12 +61,24 @@ export default function setSplitText() {
   titles.forEach((title: ParaElement) => {
     if (title.anim) {
       title.anim.progress(1).kill();
-      title.split?.revert();
+      title.anim = undefined;
     }
+    if (title.split) {
+      try {
+        title.split.revert();
+      } catch {
+        // Ignore stale SplitText instance
+      }
+      title.split = undefined;
+    }
+
     title.split = new SplitText(title, {
       type: "chars,lines",
       linesClass: "split-line",
     });
+
+    if (!title.split.chars?.length) return;
+
     title.anim = gsap.fromTo(
       title.split.chars,
       { autoAlpha: 0, y: 80, rotate: 10 },
@@ -75,6 +97,4 @@ export default function setSplitText() {
       }
     );
   });
-
-  ScrollTrigger.addEventListener("refresh", () => setSplitText());
 }
