@@ -23,34 +23,44 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
+    const linkCleanups: Array<() => void> = [];
+    const links = document.querySelectorAll(".header ul a");
     links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
+      const element = elem as HTMLAnchorElement;
+      const onClick = (e: MouseEvent) => {
         if (window.innerWidth > 1024) {
           e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
+          const target = e.currentTarget as HTMLAnchorElement;
+          const section = target.getAttribute("data-href");
           smoother.scrollTo(section, true, "top top");
         }
-      });
+      };
+      element.addEventListener("click", onClick);
+      linkCleanups.push(() => element.removeEventListener("click", onClick));
     });
-    window.addEventListener("resize", () => {
+    const onResize = () => {
       ScrollSmoother.refresh(true);
-    });
+    };
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      linkCleanups.forEach((fn) => fn());
+      window.removeEventListener("resize", onResize);
+      smoother?.kill();
+    };
   }, []);
   return (
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
+          BN
         </a>
         <a
-          href="mailto:example@mail.com"
+          href="mailto:barathnaidu222@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          example@mail.com
+          barathnaidu222@gmail.com
         </a>
         <ul>
           <li>

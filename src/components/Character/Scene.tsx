@@ -1,159 +1,110 @@
-import { useEffect, useRef, useState } from "react";
-import * as THREE from "three";
-import setCharacter from "./utils/character";
-import setLighting from "./utils/lighting";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLoading } from "../../context/LoadingProvider";
-import handleResize from "./utils/resizeUtils";
-import {
-  handleMouseMove,
-  handleTouchEnd,
-  handleHeadRotation,
-  handleTouchMove,
-} from "./utils/mouseUtils";
-import setAnimations from "./utils/animationUtils";
+import { setAllTimeline, setCharTimeline } from "../utils/GsapScroll";
 import { setProgress } from "../Loading";
 
 const Scene = () => {
-  const canvasDiv = useRef<HTMLDivElement | null>(null);
-  const hoverDivRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef(new THREE.Scene());
-  const { setLoading } = useLoading();
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const imgReadyRef = useRef(false);
+  const { setLoading, hasStarted } = useLoading();
 
-  const [character, setChar] = useState<THREE.Object3D | null>(null);
   useEffect(() => {
-    if (canvasDiv.current) {
-      let rect = canvasDiv.current.getBoundingClientRect();
-      let container = { width: rect.width, height: rect.height };
-      const aspect = container.width / container.height;
-      const scene = sceneRef.current;
+    setCharTimeline(null, null);
+    setAllTimeline();
 
-      const renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: true,
-      });
-      renderer.setSize(container.width, container.height);
-      renderer.setPixelRatio(window.devicePixelRatio);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1;
-      canvasDiv.current.appendChild(renderer.domElement);
+    const onImgReady = () => {
+      imgReadyRef.current = true;
+    };
 
-      const camera = new THREE.PerspectiveCamera(14.5, aspect, 0.1, 1000);
-      camera.position.z = 10;
-      camera.position.set(0, 13.1, 24.7);
-      camera.zoom = 1.1;
-      camera.updateProjectionMatrix();
-
-      let headBone: THREE.Object3D | null = null;
-      let screenLight: any | null = null;
-      let mixer: THREE.AnimationMixer;
-
-      const clock = new THREE.Clock();
-
-      const light = setLighting(scene);
-      let progress = setProgress((value) => setLoading(value));
-      const { loadCharacter } = setCharacter(renderer, scene, camera);
-
-      loadCharacter().then((gltf) => {
-        if (gltf) {
-          const animations = setAnimations(gltf);
-          hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
-          mixer = animations.mixer;
-          let character = gltf.scene;
-          setChar(character);
-          scene.add(character);
-          headBone = character.getObjectByName("spine006") || null;
-          screenLight = character.getObjectByName("screenlight") || null;
-          progress.loaded().then(() => {
-            setTimeout(() => {
-              light.turnOnLights();
-              animations.startIntro();
-            }, 2500);
-          });
-          window.addEventListener("resize", () =>
-            handleResize(renderer, camera, canvasDiv, character)
-          );
-        }
-      });
-
-      let mouse = { x: 0, y: 0 },
-        interpolation = { x: 0.1, y: 0.2 };
-
-      const onMouseMove = (event: MouseEvent) => {
-        handleMouseMove(event, (x, y) => (mouse = { x, y }));
-      };
-      let debounce: number | undefined;
-      const onTouchStart = (event: TouchEvent) => {
-        const element = event.target as HTMLElement;
-        debounce = setTimeout(() => {
-          element?.addEventListener("touchmove", (e: TouchEvent) =>
-            handleTouchMove(e, (x, y) => (mouse = { x, y }))
-          );
-        }, 200);
-      };
-
-      const onTouchEnd = () => {
-        handleTouchEnd((x, y, interpolationX, interpolationY) => {
-          mouse = { x, y };
-          interpolation = { x: interpolationX, y: interpolationY };
-        });
-      };
-
-      document.addEventListener("mousemove", (event) => {
-        onMouseMove(event);
-      });
-      const landingDiv = document.getElementById("landingDiv");
-      if (landingDiv) {
-        landingDiv.addEventListener("touchstart", onTouchStart);
-        landingDiv.addEventListener("touchend", onTouchEnd);
-      }
-      const animate = () => {
-        requestAnimationFrame(animate);
-        if (headBone) {
-          handleHeadRotation(
-            headBone,
-            mouse.x,
-            mouse.y,
-            interpolation.x,
-            interpolation.y,
-            THREE.MathUtils.lerp
-          );
-          light.setPointLight(screenLight);
-        }
-        const delta = clock.getDelta();
-        if (mixer) {
-          mixer.update(delta);
-        }
-        renderer.render(scene, camera);
-      };
-      animate();
-      return () => {
-        clearTimeout(debounce);
-        scene.clear();
-        renderer.dispose();
-        window.removeEventListener("resize", () =>
-          handleResize(renderer, camera, canvasDiv, character!)
-        );
-        if (canvasDiv.current) {
-          canvasDiv.current.removeChild(renderer.domElement);
-        }
-        if (landingDiv) {
-          document.removeEventListener("mousemove", onMouseMove);
-          landingDiv.removeEventListener("touchstart", onTouchStart);
-          landingDiv.removeEventListener("touchend", onTouchEnd);
-        }
-      };
+    const img = imgRef.current;
+    if (img && img.complete) {
+      imgReadyRef.current = true;
+    } else if (img) {
+      img.addEventListener("load", onImgReady, { once: true });
+      img.addEventListener("error", onImgReady, { once: true });
+    } else {
+      imgReadyRef.current = true;
     }
+
+    const onResize = () => {
+      const workTrigger = ScrollTrigger.getById("work");
+      ScrollTrigger.getAll().forEach((trigger) => {
+        if (trigger !== workTrigger) {
+          trigger.kill();
+        }
+      });
+      setCharTimeline(null, null);
+      setAllTimeline();
+    };
+
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      img?.removeEventListener("load", onImgReady);
+      img?.removeEventListener("error", onImgReady);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
+  useEffect(() => {
+    if (!hasStarted) return;
+    let disposed = false;
+    let startTimer: ReturnType<typeof setTimeout> | undefined;
+    let lightTimer: ReturnType<typeof setTimeout> | undefined;
+    const progress = setProgress((value) => setLoading(value));
+
+    const finishLoading = () => {
+      if (disposed) return;
+      startTimer = setTimeout(() => {
+        if (disposed) return;
+        progress.loaded().then(() => {
+          if (disposed) return;
+          lightTimer = setTimeout(() => {
+            if (disposed) return;
+            gsap.to(".character-rim", {
+              opacity: 1,
+              delay: 0.2,
+              duration: 1.5,
+            });
+          }, 600);
+        });
+      }, 1100);
+    };
+
+    const img = imgRef.current;
+    if (imgReadyRef.current || !img || img.complete) {
+      finishLoading();
+    } else {
+      img.addEventListener("load", finishLoading, { once: true });
+      img.addEventListener("error", finishLoading, { once: true });
+    }
+
+    return () => {
+      disposed = true;
+      clearTimeout(startTimer);
+      clearTimeout(lightTimer);
+      progress.cancel();
+      img?.removeEventListener("load", finishLoading);
+      img?.removeEventListener("error", finishLoading);
+    };
+  }, [hasStarted, setLoading]);
+
   return (
-    <>
-      <div className="character-container">
-        <div className="character-model" ref={canvasDiv}>
-          <div className="character-rim"></div>
-          <div className="character-hover" ref={hoverDivRef}></div>
+    <div className="character-container">
+      <div className="character-model">
+        <div className="character-rim"></div>
+        <div className="profile-frame">
+          <img
+            ref={imgRef}
+            src="/images/profile.png"
+            alt="Barath Naidu"
+            className="profile-photo"
+          />
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

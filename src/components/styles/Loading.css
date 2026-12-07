@@ -57,6 +57,9 @@
   justify-content: center;
   align-items: center;
 }
+.loading-idle {
+  cursor: pointer;
+}
 .loading-clicked {
   transition-delay: 0ms;
   transition-timing-function: cubic-bezier(0.33, 0.11, 1, 0.72);
@@ -170,14 +173,20 @@
   max-width: var(--Lsize);
   /* height: 45px; */
   top: 50%;
-  transition: 1s;
+  transition: 0.35s;
   left: 50px;
   z-index: 9;
   transform: translateY(-50%);
 }
+.loading-clicked .loading-container {
+  opacity: 0;
+  transition: 0.35s;
+}
 
 .loading-complete .loading-container {
   max-width: 0px;
+  opacity: 0;
+  pointer-events: none;
 }
 .loading-header {
   width: var(--cWidth);

@@ -8,20 +8,19 @@ const WhatIDo = () => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
+    const cleanups: Array<() => void> = [];
     if (ScrollTrigger.isTouch) {
       containerRef.current.forEach((container) => {
         if (container) {
           container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
+          const onClick = () => handleClick(container);
+          container.addEventListener("click", onClick);
+          cleanups.push(() => container.removeEventListener("click", onClick));
         }
       });
     }
     return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
-      });
+      cleanups.forEach((fn) => fn());
     };
   }, []);
   return (
@@ -87,24 +86,27 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>DEVELOP</h3>
-              <h4>Description</h4>
+              <h3>BACKEND</h3>
+              <h4>Java &amp; Database</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae.
+                Building reliable server-side applications, desktop software,
+                and database-driven systems using{" "}
+                <span className="what-skill-blue">
+                  Core Java, JDBC, Spring Boot
+                </span>
+                , and <span className="what-skill-blue">MySQL</span>.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">JavaScript</div>
-                <div className="what-tags">TypeScript</div>
-                <div className="what-tags">Three.js</div>
-                <div className="what-tags">React</div>
-                <div className="what-tags">Css</div>
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">Next.js</div>
-                <div className="what-tags">Express.js</div>
-                <div className="what-tags">PHP</div>
-                <div className="what-tags">MySql</div>
+                <div className="what-tags">Java</div>
+                <div className="what-tags">Core Java</div>
+                <div className="what-tags">Spring Boot</div>
+                <div className="what-tags">JDBC</div>
+                <div className="what-tags">Java Swing</div>
+                <div className="what-tags">MySQL</div>
+                <div className="what-tags">OOP</div>
+                <div className="what-tags">DBMS</div>
+                <div className="what-tags">Exception Handling</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -128,22 +130,27 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>DESIGN</h3>
-              <h4>Description</h4>
+              <h3>FRONTEND</h3>
+              <h4>Web &amp; Dev Tools</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae
+                Creating interactive, user-friendly web applications with{" "}
+                <span className="what-skill-blue">
+                  HTML5, CSS3, and JavaScript
+                </span>
+                , backed by <span className="what-skill-blue">Git</span> and
+                modern IDEs.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Blender</div>
-                <div className="what-tags">Zbrush</div>
-                <div className="what-tags">UI Design</div>
-                <div className="what-tags">Motion</div>
-                <div className="what-tags">Rigging</div>
-                <div className="what-tags">3D Animation</div>
-                <div className="what-tags">Character Design</div>
-                <div className="what-tags">Modelling</div>
+                <div className="what-tags">HTML5</div>
+                <div className="what-tags">CSS3</div>
+                <div className="what-tags">JavaScript</div>
+                <div className="what-tags">Git</div>
+                <div className="what-tags">GitHub</div>
+                <div className="what-tags">IntelliJ IDEA</div>
+                <div className="what-tags">Eclipse</div>
+                <div className="what-tags">NetBeans</div>
+                <div className="what-tags">VS Code</div>
               </div>
               <div className="what-arrow"></div>
             </div>

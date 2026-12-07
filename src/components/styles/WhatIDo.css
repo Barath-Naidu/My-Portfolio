@@ -5,7 +5,9 @@
   place-items: center;
   position: relative;
   opacity: 1;
-  height: 100vh;
+  height: auto;
+  min-height: 75vh;
+  padding: 100px 0 60px;
   width: var(--cWidth);
   max-width: 1920px;
   margin: auto;
@@ -18,12 +20,25 @@
   position: relative;
   z-index: 9;
 }
+.what-box:first-child {
+  width: 32%;
+  align-self: center;
+  justify-content: flex-end;
+  padding-top: 0;
+  padding-right: 8px;
+}
+.what-box:last-child {
+  width: 68%;
+  justify-content: flex-end;
+}
 .what-box h2 {
   font-size: calc(4vw + 25px);
   line-height: calc(4vw + 20px);
   font-weight: 600;
-  margin-right: 10%;
-  margin-bottom: 100px;
+  margin-right: 0;
+  margin-left: 0;
+  margin-top: 70px;
+  margin-bottom: 0;
 }
 
 .hat-h2 {
@@ -34,10 +49,10 @@
 }
 .what-box-in {
   flex-direction: column;
-  height: 500px;
-  margin-left: 200px;
+  height: 560px;
+  margin-left: 0;
   position: relative;
-  display: none;
+  display: flex;
 }
 .what-content {
   width: 450px;
@@ -74,11 +89,16 @@
   letter-spacing: 0.7px;
 }
 .what-content h4 {
-  font-weight: 300;
+  font-weight: 500;
   letter-spacing: 1px;
-  margin: 0px;
+  margin: 4px 0px 8px;
   font-size: 14px;
-  opacity: 0.3;
+  color: #60a5fa;
+  opacity: 0.95;
+}
+.what-skill-blue {
+  color: #60a5fa;
+  font-weight: 400;
 }
 .what-content-in {
   opacity: 0;
@@ -209,12 +229,13 @@
   overflow: hidden;
 }
 .what-content-in h5 {
-  font-weight: 300;
-  opacity: 0.5;
+  font-weight: 400;
+  opacity: 0.9;
+  color: #7dd3fc;
   font-size: 12px;
   letter-spacing: 1px;
   font-family: "Geist", sans-serif;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
 }
 @keyframes whatBorders {
   80% {
@@ -234,9 +255,10 @@
 .what-tags {
   font-size: 13px;
   font-weight: 400;
-  padding: 2px 7px;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid #ffffff50;
+  padding: 3px 9px;
+  color: #93c5fd;
+  background-color: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.38);
   border-radius: 30px;
 }
 @media only screen and (max-width: 1600px) {
@@ -246,10 +268,11 @@
 }
 @media only screen and (max-width: 1400px) {
   .what-box h2 {
-    margin-right: 20%;
+    margin-right: 0;
   }
   .what-box-in {
-    height: 400px;
+    height: 510px;
+    margin-left: 0;
   }
   .what-content h3 {
     font-size: 28px;
@@ -275,23 +298,21 @@
     font-size: 12px;
   }
 }
-@media only screen and (max-width: 1400px) {
-  .what-box-in {
-    margin-left: 50px;
-  }
-  .what-content {
-    width: 380px;
-  }
-}
 @media only screen and (max-width: 1024px) {
   .whatIDO {
     height: auto;
     padding: 50px 0px;
     padding-bottom: 50px;
   }
+  .what-box:first-child {
+    width: 40%;
+  }
+  .what-box:last-child {
+    width: 60%;
+  }
   .what-box-in {
     height: 500px;
-    margin-left: -50px;
+    margin-left: 0;
   }
   .what-content {
     padding: 50px;
@@ -324,9 +345,14 @@
   }
   .what-box:first-child {
     justify-content: left;
+    align-self: stretch;
+    padding-top: 0;
+    padding-right: 0;
+    width: 500px;
   }
   .what-box:last-child {
     height: 500px;
+    width: 500px;
   }
   .what-box {
     width: 500px;

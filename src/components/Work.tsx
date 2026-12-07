@@ -1,73 +1,66 @@
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(useGSAP);
+const projects = [
+  {
+    name: "Banking Management System",
+    category: "Desktop Application",
+    tools: "Java, Java Swing, JDBC, MySQL",
+    description:
+      "Desktop banking app with Java Swing GUI supporting account management, deposits, withdrawals, and balance enquiry backed by MySQL via JDBC.",
+    image: "/images/banking.jpg",
+    link: "https://github.com/Barath-Naidu",
+  },
+  {
+    name: "Snake Game",
+    category: "Web Game",
+    tools: "HTML5, CSS3, JavaScript",
+    description:
+      "Interactive browser Snake Game implementing snake movement logic, keyboard controls, event handling, and DOM manipulation.",
+    image: "/images/snake.jpg",
+    link: "https://github.com/Barath-Naidu",
+  },
+  {
+    name: "Tic Tac Toe Game",
+    category: "Web Game",
+    tools: "HTML5, CSS3, JavaScript",
+    description:
+      "Interactive two-player Tic Tac Toe game with turn management, winning combination and draw detection, and a responsive UI.",
+    image: "/images/tictactoe.jpg",
+    link: "https://github.com/Barath-Naidu",
+  },
+];
 
 const Work = () => {
-  useGSAP(() => {
-  let translateX: number = 0;
-
-  function setTranslateX() {
-    const box = document.getElementsByClassName("work-box");
-    const rectLeft = document
-      .querySelector(".work-container")!
-      .getBoundingClientRect().left;
-    const rect = box[0].getBoundingClientRect();
-    const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
-    let padding: number =
-      parseInt(window.getComputedStyle(box[0]).padding) / 2;
-    translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
-  }
-
-  setTranslateX();
-
-  let timeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".work-section",
-      start: "top top",
-      end: `+=${translateX}`, // Use actual scroll width
-      scrub: true,
-      pin: true,
-      id: "work",
-    },
-  });
-
-  timeline.to(".work-flex", {
-    x: -translateX,
-    ease: "none",
-  });
-
-  // Clean up (optional, good practice)
-  return () => {
-    timeline.kill();
-    ScrollTrigger.getById("work")?.kill();
-  };
-}, []);
   return (
     <div className="work-section" id="work">
       <div className="work-container section-container">
         <h2>
-          My <span>Work</span>
+          My <span>Projects</span>
         </h2>
         <div className="work-flex">
-          {[...Array(6)].map((_value, index) => (
-            <div className="work-box" key={index}>
+          {projects.map((project, index) => (
+            <div className="work-box" key={project.name}>
               <div className="work-info">
                 <div className="work-title">
                   <h3>0{index + 1}</h3>
 
                   <div>
-                    <h4>Project Name</h4>
-                    <p>Category</p>
+                    <h4>{project.name}</h4>
+                    <p>{project.category}</p>
                   </div>
                 </div>
                 <h4>Tools and features</h4>
-                <p>Javascript, TypeScript, React, Threejs</p>
+                <p>{project.tools}</p>
+                <p style={{ marginTop: "8px", fontSize: "14px" }}>
+                  {project.description}
+                </p>
               </div>
-              <WorkImage image="/images/placeholder.webp" alt="" />
+              <WorkImage
+                image={project.image}
+                alt={project.name}
+                link={project.link}
+              />
             </div>
           ))}
         </div>
