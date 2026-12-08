@@ -1,7 +1,7 @@
 # Barath Naidu | Personal Portfolio Website
 
 <div align="center">
-  <img src="portfolio_2.jpg" alt="Barath Naidu Portfolio Hero Section" width="800">
+  <img src="portfolio.png" alt="Barath Naidu Portfolio Hero Section" width="800">
 </div>
 
 <br>
