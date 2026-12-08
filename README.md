@@ -70,6 +70,7 @@ Make sure you have the following installed:
    ```bash
    git clone <YOUR-GITHUB-REPOSITORY-URL>
 
+
 ```
 ```
 
@@ -123,12 +124,17 @@ The website is designed to provide a consistent experience across different scre
 * Animation and interaction behavior
 
 ---
-
 ## 🔓 Open Source
 
-This project is open-source and free to use. You are welcome to explore the source code, learn from it, and modify it for your own personal educational projects.
+This project is open-source and shared for learning, inspiration, and educational purposes.
 
-Any third-party libraries, components, fonts, or assets used within this project remain subject to their respective ownership terms.
+You are welcome to explore the source code, learn from the implementation, and adapt it for your own projects.
+
+If you use or modify any part of this project, giving appropriate credit would be appreciated. Feel free to learn from it, build upon your knowledge, and create something unique!
+
+Third-party libraries, components, fonts, and assets remain subject to their respective licenses and ownership terms.
+
+Acknowledgement: This project was developed with the help of a YouTube tutorial and further customised and modified by me for learning and personal portfolio purposes.
 
 ---
 
@@ -136,10 +142,10 @@ Any third-party libraries, components, fonts, or assets used within this project
 
 **Barath Naidu**
 
-* **GitHub:** [Barath-Naidu](https://github.com/Barath-Naidu)
-* **LinkedIn:** [Connect with me on LinkedIn](www.linkedin.com/in/barath-naidu)
+* **GitHub:** [Barath-Naidu](https://www.google.com/search?q=https://github.com/Barath-Naidu)
+* **LinkedIn:** [Connect with me on LinkedIn](https://www.google.com/search?q=%23)
 * **YouTube:** [@Barath_Naidu](https://www.youtube.com/@Barath_Naidu)
-* **Portfolio:** [barath-naidu-portfolio](https://barath-naidu-portfolio.vercel.app)
+* **Portfolio:** [barath-naidu-portfolio.vercel.app](https://barath-naidu-portfolio.vercel.app)
 * **Email:** barathnaidu222@gmail.com
 
 ⭐ *Thank you for visiting my portfolio repository! Explore. Learn. Build. Keep Growing.*
