@@ -1,6 +1,12 @@
 # Barath Naidu | Personal Portfolio Website
 
-A responsive, modern personal portfolio website built to showcase my skills, projects, and educational background as a Java Full Stack Developer. 
+<div align="center">
+  <img src="portfolio_2.jpg" alt="Barath Naidu Portfolio Hero Section" width="800">
+</div>
+
+<br>
+
+A responsive, modern personal portfolio website built to showcase my skills, projects, and educational background as a **Java Full Stack Developer**. 
 
 ## 🌍 Live Demo
 [https://barath-naidu-portfolio.vercel.app](https://barath-naidu-portfolio.vercel.app)
@@ -29,23 +35,22 @@ I am a recent BCA graduate with a strong foundation in Java programming, OOP con
 | **JavaScript** | Interactive functionality |
 | **HTML5 & CSS3** | Website structure, styling, and responsive layouts |
 | **GSAP** | Animations and scroll effects |
-| **Three.js & WebGL** | 3D graphics and hardware-accelerated rendering |
 | **Core Java & Spring Boot** | Backend development and framework |
 | **JDBC & Java Swing** | Database connectivity and desktop UI |
 | **MySQL & DBMS** | Database management and relational concepts |
 
 ### ⚙️ Tools & Development Environment
-* **IDE & Editors:** Google Antigravity, VS Code, IntelliJ IDEA, Eclipse
-* **Version Control:** Git & GitHub
-* **Build & Packages:** npm, Vite
-* **Deployment:** Vercel
+- **IDE & Editors:** Google Antigravity, VS Code, IntelliJ IDEA, Eclipse
+- **Version Control:** Git & GitHub
+- **Build & Packages:** npm, Vite
+- **Deployment:** Vercel
 
 ---
 
 ## 🎓 Education & Training
-* **Java Full Stack Developer Trainee** | KodNest, Bengaluru (Present)
-* **Bachelor of Computer Applications (BCA)** | Tilak Maharashtra Vidyapeeth (2023 - 2026) - *CGPA: 8.11/10*
-* **HSC - Science (PCM)** | Maharashtra State Board (2022 - 2023)
+- **Java Full Stack Developer Trainee** | KodNest, Bengaluru (Present)
+- **Bachelor of Computer Applications (BCA)** | Tilak Maharashtra Vidyapeeth (2023 - 2026) - *CGPA: 8.11/10*
+- **HSC - Science (PCM)** | Maharashtra State Board (2022 - 2023)
 
 ---
 
@@ -55,9 +60,9 @@ Follow these steps to run the project on your local machine.
 
 ### Prerequisites
 Make sure you have the following installed:
-* [Node.js](https://nodejs.org/)
-* [npm](https://www.npmjs.com/)
-* [Git](https://git-scm.com/)
+- [Node.js](https://nodejs.org/)
+- [npm](https://www.npmjs.com/)
+- [Git](https://git-scm.com/)
 
 ### Installation Steps
 
@@ -67,10 +72,13 @@ Make sure you have the following installed:
 
 ```
 ```
+
 2. **Navigate to the project directory**
-   ```bash
-   cd Portfolio-Website
- 
+```bash
+cd Portfolio-Website
+
+```
+
 
 3. **Install dependencies**
 ```bash
@@ -116,28 +124,11 @@ The website is designed to provide a consistent experience across different scre
 
 ---
 
-## ⚠️ Usage, Copyright & Attribution Notice
+## 🔓 Open Source
 
-This repository is publicly available for viewing, learning, and understanding my development work. **Please respect the originality of this project.**
+This project is open-source and free to use. You are welcome to explore the source code, learn from it, and modify it for your own personal educational projects.
 
-You are welcome to explore the source code for educational purposes. However, please **DO NOT**:
-
-* Copy or reproduce the complete website and present it as your own work.
-* Duplicate the design, branding, personal identity, or portfolio presentation.
-* Re-upload or redistribute this project as your own portfolio.
-* Remove applicable author credits or third-party attributions.
-* Reuse original personal assets, 3D models, illustrations, or other protected materials without permission.
-* Use this project or its original assets for commercial or client work without the necessary permissions.
-
-> **Note:** If you take inspiration from this project, please create your own implementation, design, content, and identity rather than directly duplicating it. Please build your own version instead of presenting someone else's work as your own.
-
-Any third-party libraries, components, fonts, models, or assets remain subject to their respective licenses and ownership terms. Where portions of third-party work or starter projects are used, their applicable license and attribution requirements must be respected.
-
----
-
-## 📄 License & Credits
-
-This repository may contain third-party libraries and components. Refer to the `LICENSE` file and the respective third-party licenses for applicable usage terms. Original authors and contributors retain ownership of their respective work and assets.
+Any third-party libraries, components, fonts, or assets used within this project remain subject to their respective ownership terms.
 
 ---
 
@@ -145,10 +136,10 @@ This repository may contain third-party libraries and components. Refer to the `
 
 **Barath Naidu**
 
-* **GitHub:** [Barath-Naidu](https://www.google.com/search?q=https://github.com/Barath-Naidu)
-* **LinkedIn:** [Connect with me on LinkedIn](https://www.google.com/search?q=%23)
-* **YouTube:** [Barath Naidu](https://www.google.com/search?q=%23)
-* **Portfolio:** [barath-naidu-portfolio.vercel.app](https://barath-naidu-portfolio.vercel.app)
+* **GitHub:** [Barath-Naidu](https://github.com/Barath-Naidu)
+* **LinkedIn:** [Connect with me on LinkedIn](www.linkedin.com/in/barath-naidu)
+* **YouTube:** [@Barath_Naidu](https://www.youtube.com/@Barath_Naidu)
+* **Portfolio:** [barath-naidu-portfolio](https://barath-naidu-portfolio.vercel.app)
 * **Email:** barathnaidu222@gmail.com
 
 ⭐ *Thank you for visiting my portfolio repository! Explore. Learn. Build. Keep Growing.*
@@ -156,6 +147,3 @@ This repository may contain third-party libraries and components. Refer to the `
 ```
 
 ```
-
-   
-   
