@@ -1,18 +1,9 @@
 import { PropsWithChildren } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { MdArrowForward } from "react-icons/md";
 import { TbDownload } from "react-icons/tb";
-import { smoother } from "./Navbar";
 import "./styles/Landing.css";
 
 const Landing = ({ children }: PropsWithChildren) => {
-  const scrollToProjects = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (window.innerWidth > 1024 && smoother) {
-      e.preventDefault();
-      smoother.scrollTo("#work", true, "top top");
-    }
-  };
-
   return (
     <section className="landing-section" id="landingDiv">
       <div className="landing-container">
@@ -28,15 +19,6 @@ const Landing = ({ children }: PropsWithChildren) => {
             Spring Boot, React, TypeScript, and MySQL.
           </p>
           <div className="landing-cta-group">
-            <a
-              href="#work"
-              onClick={scrollToProjects}
-              className="landing-cta-primary"
-              data-cursor="disable"
-            >
-              <span>View Projects</span>
-              <MdArrowForward aria-hidden="true" />
-            </a>
             <a
               href="/Barath_Naidu_Resume.pdf"
               download="Barath_Naidu_Resume.pdf"
