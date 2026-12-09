@@ -63,7 +63,7 @@ const projects: ProjectItem[] = [
       "LocalStorage",
     ],
     image: "/images/pulsewave.png",
-    liveDemo: "https://barath-naidu.github.io/Spotify-Clone/#home",
+    liveDemo: "https://pulsewave-barath.vercel.app/#home",
     githubRepo: "https://github.com/Barath-Naidu/Spotify-Clone",
   },
   {
@@ -99,8 +99,7 @@ const projects: ProjectItem[] = [
       "Interactive browser Snake game with keyboard controls, snake movement logic, food generation, collision detection, live score & high-score tracking, and game-over restart flow.",
     techStack: ["HTML5", "CSS3", "JavaScript"],
     image: "/images/snake.jpg",
-    liveDemo:
-      "https://barath-naidu.github.io/HTML-CSS-JavaScripts-Projects/SnakeGame/",
+    liveDemo: "https://barath-js-games.vercel.app/SnakeGame/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-JavaScripts-Projects/tree/main/SnakeGame",
   },
@@ -113,8 +112,7 @@ const projects: ProjectItem[] = [
       "Interactive two-player Tic-Tac-Toe game with turn-based gameplay, win and draw state detection, instant game reset and replay controls, and a clean responsive layout.",
     techStack: ["HTML5", "CSS3", "JavaScript"],
     image: "/images/tictactoe.jpg",
-    liveDemo:
-      "https://barath-naidu.github.io/HTML-CSS-JavaScripts-Projects/tic%20tac%20toe/",
+    liveDemo: "https://barath-js-games.vercel.app/tic%20tac%20toe/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-JavaScripts-Projects/tree/main/tic%20tac%20toe",
   },
@@ -127,8 +125,7 @@ const projects: ProjectItem[] = [
       "A collection of 10+ responsive web pages built with HTML5 and CSS3, including landing pages, product showcases, food and hotel menus, registration forms, and profile pages.",
     techStack: ["HTML5", "CSS3", "Responsive Layouts"],
     image: "/images/htmlcss.png",
-    liveDemo:
-      "https://barath-naidu.github.io/HTML-CSS-Projects/IndiasMilestones/",
+    liveDemo: "https://barath-html-css-demos.vercel.app/IndiasMilestones/",
     githubRepo: "https://github.com/Barath-Naidu/HTML-CSS-Projects",
   },
 ];
@@ -136,65 +133,62 @@ const projects: ProjectItem[] = [
 const miniProjects = [
   {
     name: "Mr. Sundar Pichai",
-    liveDemo:
-      "https://barath-naidu.github.io/HTML-CSS-Projects/Mr.Sundar_Pichai/",
+    liveDemo: "https://barath-html-css-demos.vercel.app/Mr.Sundar_Pichai/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-Projects/tree/main/Mr.Sundar_Pichai",
   },
   {
     name: "Deodorant Website",
-    liveDemo: "https://barath-naidu.github.io/HTML-CSS-Projects/Deodarant/",
+    liveDemo: "https://barath-html-css-demos.vercel.app/Deodarant/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-Projects/tree/main/Deodarant",
   },
   {
     name: "Events",
-    liveDemo: "https://barath-naidu.github.io/HTML-CSS-Projects/Events/",
+    liveDemo: "https://barath-html-css-demos.vercel.app/Events/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-Projects/tree/main/Events",
   },
   {
     name: "Food Menu",
-    liveDemo: "https://barath-naidu.github.io/HTML-CSS-Projects/FoodMenu/",
+    liveDemo: "https://barath-html-css-demos.vercel.app/FoodMenu/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-Projects/tree/main/FoodMenu",
   },
   {
     name: "Indian Milestones",
-    liveDemo:
-      "https://barath-naidu.github.io/HTML-CSS-Projects/IndiasMilestones/",
+    liveDemo: "https://barath-html-css-demos.vercel.app/IndiasMilestones/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-Projects/tree/main/IndiasMilestones",
   },
   {
     name: "Hotel Reestar",
-    liveDemo: "https://barath-naidu.github.io/HTML-CSS-Projects/HotelMenu/",
+    liveDemo: "https://barath-html-css-demos.vercel.app/HotelMenu/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-Projects/tree/main/HotelMenu",
   },
   {
     name: "Perfumy",
-    liveDemo: "https://barath-naidu.github.io/HTML-CSS-Projects/Perfumy/",
+    liveDemo: "https://barath-html-css-demos.vercel.app/Perfumy/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-Projects/tree/main/Perfumy",
   },
   {
     name: "Wardrobe",
-    liveDemo: "https://barath-naidu.github.io/HTML-CSS-Projects/Wardrobe/",
+    liveDemo: "https://barath-html-css-demos.vercel.app/Wardrobe/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-Projects/tree/main/Wardrobe",
   },
   {
     name: "Student Registration Form",
     liveDemo:
-      "https://barath-naidu.github.io/HTML-CSS-Projects/Student-Register-Form/",
+      "https://barath-html-css-demos.vercel.app/Student-Register-Form/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-Projects/tree/main/Student-Register-Form",
   },
   {
     name: "Student Profile",
-    liveDemo:
-      "https://barath-naidu.github.io/HTML-CSS-Projects/Student-Profile/",
+    liveDemo: "https://barath-html-css-demos.vercel.app/Student-Profile/",
     githubRepo:
       "https://github.com/Barath-Naidu/HTML-CSS-Projects/tree/main/Student-Profile",
   },
@@ -331,8 +325,8 @@ const Work = () => {
             <div>
               <h3>HTML5 &amp; CSS3 Mini Projects ({miniProjects.length})</h3>
               <p>
-                Individual responsive UI &amp; layout builds hosted on GitHub
-                Pages.
+                Individual responsive UI &amp; layout builds hosted live on
+                Vercel.
               </p>
             </div>
             <button
