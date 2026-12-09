@@ -4,7 +4,6 @@
   margin: auto;
   position: relative;
   height: var(--vh);
-  overflow: clip;
 }
 .landing-container {
   width: var(--cWidth);
@@ -387,22 +386,11 @@ h2.landing-info-h2 {
   }
 }
 @media screen and (min-width: 1025px) {
-  .character-container {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 2;
-  }
   .character-model {
     height: 100vh;
-    max-height: 100%;
-    top: 0;
-    bottom: auto;
-    z-index: 2;
-    position: sticky;
-    pointer-events: none;
+    bottom: 0;
+    z-index: 11;
+    position: fixed;
   }
   .profile-frame {
     width: min(440px, 32vw);
