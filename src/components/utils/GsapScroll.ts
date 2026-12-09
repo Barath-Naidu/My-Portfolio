@@ -78,11 +78,14 @@ export function setCharTimeline(
   });
   const tl3 = gsap.timeline({
     scrollTrigger: {
-      trigger: ".whatIDO",
-      start: "top top",
-      end: "bottom 35%",
+      trigger: ".career-section",
+      start: "top 65%",
+      end: "top 20%",
       scrub: true,
       invalidateOnRefresh: true,
+      onEnter: () => {
+        gsap.set(".character-model", { visibility: "visible" });
+      },
       onLeave: () => {
         gsap.set(".character-model", {
           y: "-105%",
@@ -99,7 +102,7 @@ export function setCharTimeline(
   const lowerSectionsGuard = ScrollTrigger.create({
     trigger: ".career-section",
     endTrigger: ".contact-section",
-    start: "top 85%",
+    start: "top 20%",
     end: "bottom+=500 bottom",
     invalidateOnRefresh: true,
     onEnter: () => {
@@ -260,9 +263,8 @@ export function setCharTimeline(
         {
           y: "-105%",
           opacity: 0,
-          duration: 2.5,
+          duration: 1,
           ease: "none",
-          delay: 0.4,
           immediateRender: false,
         },
         0
