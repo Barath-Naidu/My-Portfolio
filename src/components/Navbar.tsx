@@ -24,30 +24,31 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    const linkCleanups: Array<() => void> = [];
-    const links = document.querySelectorAll(".header nav ul a[data-href]");
-    links.forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      const onClick = (e: MouseEvent) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          const target = e.currentTarget as HTMLAnchorElement;
-          const section = target.getAttribute("data-href");
-          if (section) {
-            smoother.scrollTo(section, true, "top top");
-          }
-        }
-      };
-      element.addEventListener("click", onClick);
-      linkCleanups.push(() => element.removeEventListener("click", onClick));
-    });
+    const handleDocumentClick = (e: MouseEvent) => {
+      if (window.innerWidth <= 1024) return;
+      const target = (e.target as HTMLElement | null)?.closest("a");
+      if (!target) return;
+      const dataHref = target.getAttribute("data-href");
+      const href = target.getAttribute("href");
+      if (href === "/#" || href === "#") {
+        e.preventDefault();
+        smoother.scrollTo(0, true);
+        return;
+      }
+      const hashTarget = dataHref || (href?.startsWith("#") ? href : null);
+      if (hashTarget && hashTarget.length > 1) {
+        e.preventDefault();
+        smoother.scrollTo(hashTarget, true, "top top");
+      }
+    };
+    document.addEventListener("click", handleDocumentClick);
     const onResize = () => {
       ScrollSmoother.refresh(true);
     };
     window.addEventListener("resize", onResize);
 
     return () => {
-      linkCleanups.forEach((fn) => fn());
+      document.removeEventListener("click", handleDocumentClick);
       window.removeEventListener("resize", onResize);
       smoother?.kill();
     };
