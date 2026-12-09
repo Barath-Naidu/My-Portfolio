@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FaGithub } from "react-icons/fa6";
 import { MdArrowOutward, MdDesktopWindows } from "react-icons/md";
 import "./styles/Work.css";
@@ -217,6 +218,11 @@ const Work = () => {
     activeCategory === "All"
       ? projects
       : projects.filter((p) => p.category === activeCategory);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [activeCategory, showMiniProjects]);
 
   return (
     <section className="work-section" id="work">

@@ -61,6 +61,7 @@ const Scene = () => {
         if (disposed) return;
         progress.loaded().then(() => {
           if (disposed) return;
+          requestAnimationFrame(() => ScrollTrigger.refresh());
           lightTimer = setTimeout(() => {
             if (disposed) return;
             gsap.to(".character-rim", {

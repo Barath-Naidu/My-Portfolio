@@ -1,9 +1,13 @@
 import * as THREE from "three";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 let flickerInterval: ReturnType<typeof setInterval> | undefined;
 let flickerTimeline: gsap.core.Timeline | undefined;
 let charTimelines: gsap.core.Timeline[] = [];
+let charGuards: ScrollTrigger[] = [];
 let allTimeline: gsap.core.Timeline | undefined;
 
 export function setCharTimeline(
@@ -14,6 +18,8 @@ export function setCharTimeline(
   flickerTimeline?.kill();
   charTimelines.forEach((tl) => tl.kill());
   charTimelines = [];
+  charGuards.forEach((st) => st.kill());
+  charGuards = [];
 
   let intensity: number = 0;
   if (character) {
@@ -82,6 +88,7 @@ export function setCharTimeline(
           y: "-105%",
           opacity: 0,
           visibility: "hidden",
+          pointerEvents: "none",
         });
       },
       onEnterBack: () => {
@@ -89,7 +96,34 @@ export function setCharTimeline(
       },
     },
   });
+  const lowerSectionsGuard = ScrollTrigger.create({
+    trigger: ".career-section",
+    endTrigger: ".contact-section",
+    start: "top 85%",
+    end: "bottom+=500 bottom",
+    invalidateOnRefresh: true,
+    onEnter: () => {
+      gsap.set(".character-model", {
+        opacity: 0,
+        visibility: "hidden",
+        pointerEvents: "none",
+      });
+    },
+    onEnterBack: () => {
+      gsap.set(".character-model", {
+        opacity: 0,
+        visibility: "hidden",
+        pointerEvents: "none",
+      });
+    },
+    onLeaveBack: () => {
+      gsap.set(".character-model", {
+        visibility: "visible",
+      });
+    },
+  });
   charTimelines.push(tl1, tl2, tl3);
+  charGuards.push(lowerSectionsGuard);
 
   let screenLight: THREE.Mesh | null = null;
   let monitor: THREE.Mesh | null = null;
