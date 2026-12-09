@@ -1,10 +1,9 @@
-import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaYoutube } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import "./styles/SocialIcons.css";
-import { TbNotes } from "react-icons/tb";
+import { TbDownload } from "react-icons/tb";
 import { useEffect } from "react";
 import HoverLinks from "./HoverLinks";
-import { smoother } from "./Navbar";
 
 const SocialIcons = () => {
   useEffect(() => {
@@ -70,6 +69,7 @@ const SocialIcons = () => {
             href="https://github.com/Barath-Naidu"
             target="_blank"
             rel="noreferrer"
+            aria-label="GitHub Profile"
           >
             <FaGithub />
           </a>
@@ -79,29 +79,39 @@ const SocialIcons = () => {
             href="https://www.linkedin.com/in/barath-naidu"
             target="_blank"
             rel="noreferrer"
+            aria-label="LinkedIn Profile"
           >
             <FaLinkedinIn />
           </a>
         </span>
         <span>
-          <a href="mailto:barathnaidu222@gmail.com">
+          <a
+            href="https://www.youtube.com/@Barath_Naidu"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="YouTube Channel"
+          >
+            <FaYoutube />
+          </a>
+        </span>
+        <span>
+          <a
+            href="mailto:barathnaidu222@gmail.com"
+            aria-label="Send Email to Barath Naidu"
+          >
             <MdEmail />
           </a>
         </span>
       </div>
       <a
         className="resume-button"
-        href="#contact"
-        onClick={(e) => {
-          if (window.innerWidth > 1024 && smoother) {
-            e.preventDefault();
-            smoother.scrollTo("#contact", true, "top top");
-          }
-        }}
+        href="/Barath_Naidu_Resume.pdf"
+        download="Barath_Naidu_Resume.pdf"
+        aria-label="Download Resume PDF"
       >
-        <HoverLinks text="CONTACT" />
+        <HoverLinks text="RESUME" />
         <span>
-          <TbNotes />
+          <TbDownload />
         </span>
       </a>
     </div>

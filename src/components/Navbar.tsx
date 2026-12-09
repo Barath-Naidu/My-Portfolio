@@ -3,6 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { TbDownload } from "react-icons/tb";
 import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
@@ -24,7 +25,7 @@ const Navbar = () => {
     smoother.paused(true);
 
     const linkCleanups: Array<() => void> = [];
-    const links = document.querySelectorAll(".header ul a");
+    const links = document.querySelectorAll(".header nav ul a[data-href]");
     links.forEach((elem) => {
       const element = elem as HTMLAnchorElement;
       const onClick = (e: MouseEvent) => {
@@ -32,7 +33,9 @@ const Navbar = () => {
           e.preventDefault();
           const target = e.currentTarget as HTMLAnchorElement;
           const section = target.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
+          if (section) {
+            smoother.scrollTo(section, true, "top top");
+          }
         }
       };
       element.addEventListener("click", onClick);
@@ -49,10 +52,16 @@ const Navbar = () => {
       smoother?.kill();
     };
   }, []);
+
   return (
     <>
-      <div className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
+      <header className="header">
+        <a
+          href="/#"
+          className="navbar-title"
+          aria-label="Barath Naidu Home"
+          data-cursor="disable"
+        >
           BN
         </a>
         <a
@@ -62,24 +71,41 @@ const Navbar = () => {
         >
           barathnaidu222@gmail.com
         </a>
-        <ul>
-          <li>
-            <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work">
-              <HoverLinks text="WORK" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
-            </a>
-          </li>
-        </ul>
-      </div>
+        <nav aria-label="Primary Navigation" className="navbar-nav">
+          <ul>
+            <li>
+              <a data-href="#about" href="#about">
+                <HoverLinks text="ABOUT" />
+              </a>
+            </li>
+            <li>
+              <a data-href="#skills" href="#skills">
+                <HoverLinks text="SKILLS" />
+              </a>
+            </li>
+            <li>
+              <a data-href="#work" href="#work">
+                <HoverLinks text="PROJECTS" />
+              </a>
+            </li>
+            <li>
+              <a data-href="#contact" href="#contact">
+                <HoverLinks text="CONTACT" />
+              </a>
+            </li>
+          </ul>
+          <a
+            href="/Barath_Naidu_Resume.pdf"
+            download="Barath_Naidu_Resume.pdf"
+            className="navbar-resume-btn"
+            aria-label="Download Barath Naidu Resume PDF"
+            data-cursor="disable"
+          >
+            <TbDownload aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+        </nav>
+      </header>
 
       <div className="landing-circle1"></div>
       <div className="landing-circle2"></div>

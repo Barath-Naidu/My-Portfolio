@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
+import { TbDownload } from "react-icons/tb";
 import "./styles/Contact.css";
 
 const Contact = () => {
@@ -21,7 +22,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="contact-section section-container" id="contact">
+    <footer className="contact-section section-container" id="contact">
       <div className="contact-container">
         <div className="contact-connect-grid">
           <div className="contact-photo-wrap">
@@ -30,6 +31,7 @@ const Contact = () => {
                 src="/images/profile.png"
                 alt="Barath Naidu"
                 className="contact-photo"
+                loading="lazy"
               />
             </div>
           </div>
@@ -39,9 +41,9 @@ const Contact = () => {
               Get in <span>Touch</span>
             </h3>
             <p className="contact-intro">
-              Recent BCA graduate and Java Full Stack Developer trainee open to
-              entry-level opportunities and software development collaborations.
-              Feel free to reach out.
+              BCA graduate and Java Full Stack Developer trainee open to
+              entry-level software developer roles and full-stack collaborations.
+              Reach out via the form or connect directly below.
             </p>
 
             <form className="contact-form" onSubmit={handleSubmit}>
@@ -115,6 +117,15 @@ const Contact = () => {
                 >
                   Submit
                 </button>
+                <a
+                  href="/Barath_Naidu_Resume.pdf"
+                  download="Barath_Naidu_Resume.pdf"
+                  className="contact-resume-link"
+                  data-cursor="disable"
+                >
+                  <TbDownload aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
                 {submitted && (
                   <span className="contact-status">
                     Opening your email app to send to barathnaidu222@gmail.com
@@ -140,7 +151,7 @@ const Contact = () => {
               </a>
             </p>
             <h4>Location</h4>
-            <p>Bengaluru, India</p>
+            <p>Bengaluru, Karnataka, India</p>
           </div>
           <div className="contact-box">
             <h4>Social</h4>
@@ -151,7 +162,7 @@ const Contact = () => {
               data-cursor="disable"
               className="contact-social"
             >
-              Github <MdArrowOutward />
+              GitHub <MdArrowOutward aria-hidden="true" />
             </a>
             <a
               href="https://www.linkedin.com/in/barath-naidu"
@@ -160,7 +171,16 @@ const Contact = () => {
               data-cursor="disable"
               className="contact-social"
             >
-              Linkedin <MdArrowOutward />
+              LinkedIn <MdArrowOutward aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.youtube.com/@Barath_Naidu"
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="disable"
+              className="contact-social"
+            >
+              YouTube <MdArrowOutward aria-hidden="true" />
             </a>
           </div>
           <div className="contact-box">
@@ -168,12 +188,12 @@ const Contact = () => {
               Designed and Developed <br /> by <span>Barath Naidu</span>
             </h2>
             <h5>
-              <MdCopyright /> 2026
+              <MdCopyright aria-hidden="true" /> 2026
             </h5>
           </div>
         </div>
       </div>
-    </div>
+    </footer>
   );
 };
 

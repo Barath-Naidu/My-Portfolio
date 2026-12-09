@@ -9,16 +9,26 @@ import {
   FaJava,
   FaJs,
   FaLayerGroup,
+  FaReact,
   FaScrewdriverWrench,
   FaServer,
-  FaUsers,
+  FaShieldHalved,
 } from "react-icons/fa6";
 import {
-  SiApachenetbeanside,
   SiEclipseide,
+  SiHibernate,
   SiIntellijidea,
+  SiJsonwebtokens,
   SiMysql,
+  SiPostman,
+  SiRender,
   SiSpringboot,
+  SiSpringsecurity,
+  SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+  SiVite,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 import "./styles/TechStack.css";
@@ -36,58 +46,79 @@ type StackCategory = {
 
 const stackCategories: StackCategory[] = [
   {
-    title: "Languages",
-    icon: <FaCode />,
+    title: "Programming Languages",
+    icon: <FaCode aria-hidden="true" />,
     items: [
-      { name: "Java", icon: <FaJava /> },
-      { name: "JavaScript", icon: <FaJs /> },
+      { name: "Java (Core, OOP)", icon: <FaJava aria-hidden="true" /> },
+      { name: "JavaScript (ES6+)", icon: <FaJs aria-hidden="true" /> },
+      { name: "TypeScript", icon: <SiTypescript aria-hidden="true" /> },
+      { name: "SQL", icon: <FaDatabase aria-hidden="true" /> },
     ],
   },
   {
-    title: "Frontend",
-    icon: <FaLayerGroup />,
+    title: "Frontend Development",
+    icon: <FaLayerGroup aria-hidden="true" />,
     items: [
-      { name: "HTML5", icon: <FaHtml5 /> },
-      { name: "CSS3", icon: <FaCss3Alt /> },
-      { name: "JavaScript", icon: <FaJs /> },
+      { name: "HTML5", icon: <FaHtml5 aria-hidden="true" /> },
+      { name: "CSS3", icon: <FaCss3Alt aria-hidden="true" /> },
+      { name: "React.js", icon: <FaReact aria-hidden="true" /> },
+      { name: "Tailwind CSS", icon: <SiTailwindcss aria-hidden="true" /> },
+      { name: "Responsive Web Design" },
+      { name: "Vite", icon: <SiVite aria-hidden="true" /> },
+      { name: "GSAP" },
     ],
   },
   {
-    title: "Backend & Frameworks",
-    icon: <FaServer />,
+    title: "Backend Development",
+    icon: <FaServer aria-hidden="true" />,
     items: [
-      { name: "Core Java", icon: <FaJava /> },
-      { name: "Spring Boot", icon: <SiSpringboot /> },
-      { name: "JDBC", icon: <FaJava /> },
-      { name: "Java Swing", icon: <FaJava /> },
+      { name: "Spring Boot", icon: <SiSpringboot aria-hidden="true" /> },
+      { name: "Spring Security", icon: <SiSpringsecurity aria-hidden="true" /> },
+      { name: "Spring Data JPA", icon: <FaJava aria-hidden="true" /> },
+      { name: "Hibernate", icon: <SiHibernate aria-hidden="true" /> },
+      { name: "JDBC", icon: <FaJava aria-hidden="true" /> },
+      { name: "REST APIs" },
+      { name: "Java Swing", icon: <FaJava aria-hidden="true" /> },
     ],
   },
   {
-    title: "Database & Concepts",
-    icon: <FaDatabase />,
+    title: "Databases",
+    icon: <FaDatabase aria-hidden="true" />,
     items: [
-      { name: "MySQL", icon: <SiMysql /> },
-      { name: "OOP" },
-      { name: "DBMS" },
-      { name: "Exception Handling" },
+      { name: "MySQL", icon: <SiMysql aria-hidden="true" /> },
+      { name: "TiDB Cloud", icon: <FaDatabase aria-hidden="true" /> },
+      {
+        name: "Supabase S3-Compatible Storage",
+        icon: <SiSupabase aria-hidden="true" />,
+      },
     ],
   },
   {
-    title: "Tools & IDEs",
-    icon: <FaScrewdriverWrench />,
+    title: "Tools and Platforms",
+    icon: <FaScrewdriverWrench aria-hidden="true" />,
     items: [
-      { name: "Git", icon: <FaGitAlt /> },
-      { name: "GitHub", icon: <FaGithub /> },
-      { name: "IntelliJ IDEA", icon: <SiIntellijidea /> },
-      { name: "Eclipse", icon: <SiEclipseide /> },
-      { name: "NetBeans", icon: <SiApachenetbeanside /> },
-      { name: "VS Code", icon: <VscVscode /> },
+      { name: "Git", icon: <FaGitAlt aria-hidden="true" /> },
+      { name: "GitHub", icon: <FaGithub aria-hidden="true" /> },
+      { name: "VS Code", icon: <VscVscode aria-hidden="true" /> },
+      { name: "IntelliJ IDEA", icon: <SiIntellijidea aria-hidden="true" /> },
+      { name: "Eclipse", icon: <SiEclipseide aria-hidden="true" /> },
+      { name: "Maven" },
+      { name: "Postman", icon: <SiPostman aria-hidden="true" /> },
+      { name: "Vercel", icon: <SiVercel aria-hidden="true" /> },
+      { name: "Render", icon: <SiRender aria-hidden="true" /> },
     ],
   },
   {
-    title: "Soft Skills",
-    icon: <FaUsers />,
+    title: "Other Technologies",
+    icon: <FaShieldHalved aria-hidden="true" />,
     items: [
+      {
+        name: "JWT Authentication",
+        icon: <SiJsonwebtokens aria-hidden="true" />,
+      },
+      { name: "BCrypt" },
+      { name: "TOTP-Based 2FA" },
+      { name: "WebAuthn / Passkeys" },
       { name: "Problem-solving" },
       { name: "Quick learner" },
       { name: "Communication" },
@@ -98,10 +129,10 @@ const stackCategories: StackCategory[] = [
 
 const TechStack = () => {
   return (
-    <section className="techstack-section">
+    <section className="techstack-section" id="skills">
       <div className="techstack-container section-container">
         <div className="techstack-header">
-          <span className="techstack-eyebrow">Skills &amp; Toolkit</span>
+          <span className="techstack-eyebrow">Technical Skills</span>
           <h2>
             My <span>Tech Stack</span>
           </h2>

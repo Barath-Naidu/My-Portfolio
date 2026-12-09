@@ -87,26 +87,26 @@ const WhatIDo = () => {
 
             <div className="what-content-in">
               <h3>BACKEND</h3>
-              <h4>Java &amp; Database</h4>
+              <h4>Java &amp; Spring Boot</h4>
               <p>
-                Building reliable server-side applications, desktop software,
-                and database-driven systems using{" "}
+                Designing secure backend architectures, authentication flows,
+                and RESTful systems using{" "}
                 <span className="what-skill-blue">
-                  Core Java, JDBC, Spring Boot
+                  Spring Boot, Spring Security, JPA/Hibernate
                 </span>
                 , and <span className="what-skill-blue">MySQL</span>.
               </p>
               <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Java</div>
-                <div className="what-tags">Core Java</div>
+                <div className="what-tags">Java (Core, OOP)</div>
                 <div className="what-tags">Spring Boot</div>
+                <div className="what-tags">Spring Security</div>
+                <div className="what-tags">Spring Data JPA</div>
+                <div className="what-tags">Hibernate</div>
                 <div className="what-tags">JDBC</div>
-                <div className="what-tags">Java Swing</div>
-                <div className="what-tags">MySQL</div>
-                <div className="what-tags">OOP</div>
-                <div className="what-tags">DBMS</div>
-                <div className="what-tags">Exception Handling</div>
+                <div className="what-tags">REST APIs</div>
+                <div className="what-tags">JWT &amp; BCrypt</div>
+                <div className="what-tags">MySQL / TiDB</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -131,26 +131,26 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
             <div className="what-content-in">
               <h3>FRONTEND</h3>
-              <h4>Web &amp; Dev Tools</h4>
+              <h4>React, TypeScript &amp; UI</h4>
               <p>
-                Creating interactive, user-friendly web applications with{" "}
+                Building responsive, accessible interfaces and interactive
+                applications with{" "}
                 <span className="what-skill-blue">
-                  HTML5, CSS3, and JavaScript
+                  React.js, TypeScript, JavaScript, HTML5, CSS3
                 </span>
-                , backed by <span className="what-skill-blue">Git</span> and
-                modern IDEs.
+                , and <span className="what-skill-blue">Tailwind CSS</span>.
               </p>
               <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
+                <div className="what-tags">React.js</div>
+                <div className="what-tags">TypeScript</div>
+                <div className="what-tags">JavaScript (ES6+)</div>
                 <div className="what-tags">HTML5</div>
                 <div className="what-tags">CSS3</div>
-                <div className="what-tags">JavaScript</div>
-                <div className="what-tags">Git</div>
-                <div className="what-tags">GitHub</div>
-                <div className="what-tags">IntelliJ IDEA</div>
-                <div className="what-tags">Eclipse</div>
-                <div className="what-tags">NetBeans</div>
-                <div className="what-tags">VS Code</div>
+                <div className="what-tags">Tailwind CSS</div>
+                <div className="what-tags">Vite</div>
+                <div className="what-tags">GSAP</div>
+                <div className="what-tags">Responsive Design</div>
               </div>
               <div className="what-arrow"></div>
             </div>

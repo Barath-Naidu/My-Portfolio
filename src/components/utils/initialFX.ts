@@ -64,13 +64,21 @@ export function initialFX() {
     }
   );
   gsap.fromTo(
-    [".header", ".icons-section", ".nav-fade"],
-    { opacity: 0 },
+    [
+      ".header",
+      ".icons-section",
+      ".nav-fade",
+      ".landing-summary",
+      ".landing-cta-group",
+      ".landing-quick-links",
+    ],
+    { opacity: 0, y: 12 },
     {
       opacity: 1,
+      y: 0,
       duration: 0.65,
-      ease: "power1.out",
-      delay: 0.05,
+      ease: "power2.out",
+      delay: 0.1,
     }
   );
 

@@ -2,10 +2,10 @@ import "./styles/Career.css";
 
 const Career = () => {
   return (
-    <div className="career-section section-container">
+    <section className="career-section section-container" id="education">
       <div className="career-container">
         <h2>
-          Education <span>&</span>
+          Education <span>&amp;</span>
           <br /> training
         </h2>
         <div className="career-info">
@@ -15,13 +15,13 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>HSC - Science (PCM)</h4>
+                <h4>Higher Secondary Certificate (HSC) - Science (PCM)</h4>
                 <h5>Maharashtra State Board</h5>
               </div>
               <h3>2022–23</h3>
             </div>
             <p>
-              Completed Higher Secondary Certificate in Science (Physics,
+              Completed Higher Secondary education in Science (Physics,
               Chemistry, Mathematics), building strong analytical and
               problem-solving fundamentals.
             </p>
@@ -30,36 +30,33 @@ const Career = () => {
             <div className="career-info-in">
               <div className="career-role">
                 <h4>Bachelor of Computer Applications (BCA)</h4>
-                <h5>
-                  Tilak Maharashtra Vidyapeeth, Pune · Global Education Trust,
-                  Khar Road, Mumbai
-                </h5>
+                <h5>Tilak Maharashtra Vidyapeeth · CGPA: 8.11/10</h5>
               </div>
               <h3>2023–26</h3>
             </div>
             <p>
-              Graduated with CGPA 8.11 / 10, developing a strong foundation in
-              Java programming, OOP concepts, web technologies, and database
-              management.
+              Graduated with an 8.11/10 CGPA, establishing a solid foundation in
+              Core Java, OOP, web technologies, SQL, and database-driven
+              application development.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Java Full Stack Developer Trainee</h4>
-                <h5>KodNest · Bengaluru</h5>
+                <h4>Java Full Stack Developer Training</h4>
+                <h5>KodNest, Bengaluru · August 2026 – Present</h5>
               </div>
               <h3>NOW</h3>
             </div>
             <p>
-              Undergoing training in Java Full Stack Development with Generative
-              AI—building practical skills in Java, OOP, DBMS, web development,
-              and technical interview problem-solving.
+              Intensive, practical training focused on full-stack web
+              development, robust Java and Spring Boot backend architectures,
+              database integration, and core computer science fundamentals.
             </p>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

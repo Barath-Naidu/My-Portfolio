@@ -3,6 +3,7 @@
   padding: 110px 0 80px;
   margin: auto;
   position: relative;
+  scroll-margin-top: 80px;
 }
 
 .techstack-container {
