@@ -66,12 +66,12 @@ const Scene = () => {
             if (disposed) return;
             gsap.to(".character-rim", {
               opacity: 1,
-              delay: 0.2,
-              duration: 1.5,
+              delay: 0.15,
+              duration: 1.2,
             });
-          }, 600);
+          }, 300);
         });
-      }, 1100);
+      }, 450);
     };
 
     const img = imgRef.current;

@@ -23,10 +23,10 @@ const Loading = ({ percent }: { percent: number }) => {
               module.initialFX();
             }
             setIsLoading(false);
-          }, 900);
+          }, 650);
         });
-      }, 750);
-    }, 400);
+      }, 450);
+    }, 220);
     return () => {
       clearTimeout(readyTimer);
       if (enterTimer) clearTimeout(enterTimer);
@@ -97,21 +97,22 @@ export const setProgress = (setLoading: (value: number) => void) => {
   let percent: number = 0;
 
   let interval = setInterval(() => {
-    if (percent < 55) {
-      const rand = 1 + Math.round(Math.random() * 2);
-      percent = Math.min(55, percent + rand);
+    if (percent < 76) {
+      const step = 2 + Math.round(Math.random() * 2);
+      percent = Math.min(76, percent + step);
       setLoading(percent);
     } else {
       clearInterval(interval);
       interval = setInterval(() => {
-        percent = percent + Math.round(Math.random());
-        setLoading(percent);
-        if (percent > 91) {
+        if (percent < 92) {
+          percent = percent + 1;
+          setLoading(percent);
+        } else {
           clearInterval(interval);
         }
-      }, 2000);
+      }, 160);
     }
-  }, 85);
+  }, 45);
 
   function clear() {
     clearInterval(interval);
@@ -133,7 +134,7 @@ export const setProgress = (setLoading: (value: number) => void) => {
           resolve(percent);
           clearInterval(interval);
         }
-      }, 18);
+      }, 12);
     });
   }
   return { loaded, percent, clear, cancel };

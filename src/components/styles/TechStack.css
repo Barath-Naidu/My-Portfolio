@@ -1,20 +1,24 @@
 .techstack-section {
   width: 100%;
-  padding: 110px 0 80px;
+  padding: 110px 0 60px;
   margin: auto;
   position: relative;
+  box-sizing: border-box;
   scroll-margin-top: 80px;
 }
 
 .techstack-container {
   margin: auto;
+  display: flex;
+  flex-direction: column;
+  width: min(1240px, calc(100% - 140px));
 }
 
 .techstack-header {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-bottom: 48px;
+  margin-bottom: 44px;
 }
 
 .techstack-eyebrow {
@@ -36,75 +40,121 @@
   color: var(--accentColor);
 }
 
+.techstack-subtitle {
+  margin: 4px 0 0;
+  max-width: 620px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #b7b1be;
+  font-weight: 300;
+}
+
 .techstack-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .techstack-card {
   background: linear-gradient(
-    145deg,
+    155deg,
     rgba(194, 164, 255, 0.06) 0%,
     rgba(255, 255, 255, 0.015) 100%
   );
   border: 1px solid rgba(194, 164, 255, 0.16);
-  border-radius: 18px;
-  padding: 26px;
+  border-radius: 20px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  transition: border-color 0.3s ease, transform 0.3s ease,
-    background-color 0.3s ease;
+  gap: 16px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
 .techstack-card:hover {
-  border-color: rgba(194, 164, 255, 0.45);
-  transform: translateY(-3px);
+  border-color: rgba(194, 164, 255, 0.48);
+  transform: translateY(-4px);
+}
+
+.techstack-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.techstack-card-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accentColor);
+  letter-spacing: 1.5px;
+}
+
+.techstack-card-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 999px;
+  padding: 4px 11px;
 }
 
 .techstack-card-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .techstack-card-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: rgba(194, 164, 255, 0.12);
+  border: 1px solid rgba(194, 164, 255, 0.25);
   color: var(--accentColor);
-  font-size: 18px;
+  font-size: 20px;
   flex-shrink: 0;
 }
 
 .techstack-card-head h3 {
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 24px;
+  font-weight: 600;
   margin: 0;
-  letter-spacing: 0.3px;
+  line-height: 1.25;
+  color: #f3eff7;
+  letter-spacing: 0.2px;
+}
+
+.techstack-card-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #b7b1be;
+  font-weight: 300;
 }
 
 .techstack-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 9px;
+  margin-top: 2px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .techstack-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  gap: 7px;
+  padding: 6px 12px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
-  color: #eae5ec;
-  background: rgba(255, 255, 255, 0.04);
+  color: #e4ddf0;
+  background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.12);
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
@@ -117,31 +167,49 @@
 .techstack-pill-icon {
   display: inline-flex;
   align-items: center;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--accentColor);
 }
 
 @media only screen and (max-width: 1400px) {
-  .techstack-header h2 {
-    font-size: 50px;
+  .techstack-container {
+    width: calc(100% - 120px);
   }
-  .techstack-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .techstack-header h2 {
+    font-size: 52px;
   }
 }
 
-@media only screen and (max-width: 768px) {
-  .techstack-section {
-    padding: 70px 0 40px;
-  }
-  .techstack-header h2 {
-    font-size: 40px;
+@media only screen and (max-width: 1024px) {
+  .techstack-container {
+    width: calc(100% - 64px);
   }
   .techstack-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 20px;
+  }
+}
+
+@media only screen and (max-width: 640px) {
+  .techstack-section {
+    padding: 72px 0 40px;
+  }
+  .techstack-container {
+    width: calc(100% - 32px);
+  }
+  .techstack-header {
+    margin-bottom: 28px;
+  }
+  .techstack-header h2 {
+    font-size: 38px;
+  }
+  .techstack-subtitle {
+    font-size: 14px;
   }
   .techstack-card {
     padding: 20px;
+  }
+  .techstack-card-head h3 {
+    font-size: 20px;
   }
 }
