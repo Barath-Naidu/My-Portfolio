@@ -6,11 +6,16 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          I&apos;m a recent BCA graduate (8.11/10 CGPA) and Java Full Stack
-          Developer trainee at KodNest in Bengaluru. I enjoy building secure,
-          scalable, practical software applications across Java, Spring Boot,
-          React, TypeScript, and MySQL while continuously strengthening my
-          engineering fundamentals.
+          Java Full Stack Developer currently undergoing professional training at
+          KodNest. Proficient in Java, Spring Boot, Spring Security, Hibernate,
+          REST APIs, React.js, TypeScript, JavaScript, HTML, CSS, and SQL.
+          Experienced in developing full-stack web applications involving
+          backend development, frontend integration, database management,
+          authentication, and application deployment through hands-on projects.
+          Strong understanding of object-oriented programming, API integration,
+          and secure application development. Seeking an entry-level Java Full
+          Stack Developer opportunity to apply technical skills and contribute
+          to building scalable, reliable web applications.
         </p>
       </div>
     </section>

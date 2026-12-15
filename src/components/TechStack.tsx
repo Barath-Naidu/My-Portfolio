@@ -126,10 +126,6 @@ const stackCategories: StackCategory[] = [
       { name: "Postman", icon: <SiPostman aria-hidden="true" /> },
       { name: "Vercel", icon: <SiVercel aria-hidden="true" /> },
       { name: "Render", icon: <SiRender aria-hidden="true" /> },
-      { name: "Problem-solving" },
-      { name: "Quick learner" },
-      { name: "Communication" },
-      { name: "Teamwork" },
     ],
   },
 ];

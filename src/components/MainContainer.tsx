@@ -8,6 +8,8 @@ import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
+import SoftSkills from "./SoftSkills";
+import LanguagesKnown from "./LanguagesKnown";
 import setSplitText from "./utils/splitText";
 
 const TechStack = lazy(() => import("./TechStack"));
@@ -46,6 +48,8 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <Suspense fallback={<div>Loading....</div>}>
               <TechStack />
             </Suspense>
+            <SoftSkills />
+            <LanguagesKnown />
             <Contact />
           </div>
         </div>

@@ -25,10 +25,10 @@
 }
 
 .about-me p {
-  font-size: 33px;
-  font-weight: 600;
-  line-height: 36px;
-  letter-spacing: 1px;
+  font-size: clamp(17px, 4.4vw, 21px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.4px;
 }
 
 @media only screen and (min-width: 600px) {
@@ -60,8 +60,8 @@
     width: 50%;
   }
   .about-me p {
-    font-size: 1.9vw;
-    line-height: 2.3vw;
+    font-size: clamp(17px, 1.28vw, 21px);
+    line-height: 1.5;
   }
 }
 @media only screen and (min-width: 1950px) {
