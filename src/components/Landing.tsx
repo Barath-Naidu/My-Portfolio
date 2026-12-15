@@ -1,6 +1,5 @@
 import { PropsWithChildren } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { TbDownload } from "react-icons/tb";
 import "./styles/Landing.css";
 
 const Landing = ({ children }: PropsWithChildren) => {
@@ -18,17 +17,6 @@ const Landing = ({ children }: PropsWithChildren) => {
             Building secure, scalable full-stack web applications with Java,
             Spring Boot, React, TypeScript, and MySQL.
           </p>
-          <div className="landing-cta-group">
-            <a
-              href="/Barath_Naidu_Resume.pdf"
-              download="Barath_Naidu_Resume.pdf"
-              className="landing-cta-secondary"
-              data-cursor="disable"
-            >
-              <TbDownload aria-hidden="true" />
-              <span>Download Resume</span>
-            </a>
-          </div>
           <div className="landing-quick-links">
             <a
               href="https://github.com/Barath-Naidu"
