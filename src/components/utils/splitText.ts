@@ -10,8 +10,20 @@ interface ParaElement extends HTMLElement {
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 
+let fontsListenerAttached = false;
+
 export default function setSplitText() {
   ScrollTrigger.config({ ignoreMobileResize: true });
+  if (
+    !fontsListenerAttached &&
+    typeof document !== "undefined" &&
+    document.fonts?.status !== "loaded"
+  ) {
+    fontsListenerAttached = true;
+    document.fonts?.ready?.then(() => {
+      setSplitText();
+    });
+  }
   if (window.innerWidth < 900) return;
   const paras: NodeListOf<ParaElement> = document.querySelectorAll(".para");
   const titles: NodeListOf<ParaElement> = document.querySelectorAll(".title");
@@ -35,15 +47,14 @@ export default function setSplitText() {
     }
 
     para.split = new SplitText(para, {
-      type: "lines,words",
-      linesClass: "split-line",
+      type: "words",
     });
 
     if (!para.split.words?.length) return;
 
     para.anim = gsap.fromTo(
       para.split.words,
-      { autoAlpha: 0, y: 80 },
+      { autoAlpha: 0, y: 24 },
       {
         autoAlpha: 1,
         scrollTrigger: {
@@ -51,10 +62,10 @@ export default function setSplitText() {
           toggleActions: ToggleAction,
           start: TriggerStart,
         },
-        duration: 1,
+        duration: 0.75,
         ease: "power3.out",
         y: 0,
-        stagger: 0.02,
+        stagger: 0.015,
       }
     );
   });
